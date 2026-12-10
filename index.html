@@ -1,0 +1,1996 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mercado Cerca — El mercado de siempre, en una nueva experiencia digital</title>
+  <style>
+    /* =========================================================
+       PALETA 60 - 30 - 10
+       60% Blanco fondo: #FFFFFF
+       30% Gris neutro: #F3F4F6 / #E5E7EB / #4B5563
+       10% Azul acento: #1D4ED8 / #1E40AF
+       ========================================================= */
+    :root {
+      --bg-white: #ffffff;
+      --surface-gray: #f3f4f6;
+      --surface-gray-alt: #e5e7eb;
+      --border-gray: #d1d5db;
+      --text-main: #111827;
+      --text-muted: #4b5563;
+      --accent-blue: #1d4ed8;
+      --accent-blue-dark: #1e40af;
+      --accent-blue-soft: #eff6ff;
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+      --success-border: #a7f3d0;
+      --focus-ring: #2563eb;
+      --font-scale: 1;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-white);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Foco visible obligatorio para accesibilidad con teclado */
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    /* =========================================================
+       MARCO INCLUSIVO Y BARRA SUPERIOR GLOBAL
+       ========================================================= */
+    .inclusive-bar {
+      background-color: var(--surface-gray);
+      border-bottom: 1px solid var(--border-gray);
+      padding: 0.5rem 1rem;
+    }
+
+    .inclusive-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .inclusive-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .inclusive-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .lang-btn,
+    .font-btn {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-gray);
+      color: var(--text-main);
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .lang-btn:hover,
+    .font-btn:hover {
+      background-color: var(--surface-gray-alt);
+    }
+
+    .lang-btn[aria-pressed="true"],
+    .font-btn[aria-pressed="true"] {
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: var(--bg-white);
+    }
+
+    .cart-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background-color: var(--accent-blue);
+      color: var(--bg-white);
+      border: none;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cart-trigger:hover {
+      background-color: var(--accent-blue-dark);
+    }
+
+    .cart-badge {
+      background-color: var(--bg-white);
+      color: var(--accent-blue);
+      font-weight: 700;
+      padding: 0.05rem 0.45rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+
+    /* =========================================================
+       ENCABEZADO DE MARCA (LOGO CENTRADO + SLOGAN EN TODAS LAS PANTALLAS)
+       ========================================================= */
+    .brand-header {
+      background-color: var(--bg-white);
+      text-align: center;
+      padding: 1.5rem 1rem 1rem;
+      border-bottom: 1px solid var(--surface-gray-alt);
+    }
+
+    .brand-logo-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      background-color: var(--accent-blue);
+      color: var(--bg-white);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .brand-title span {
+      color: var(--accent-blue);
+    }
+
+    .brand-slogan {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      max-width: 540px;
+      margin: 0.25rem auto 0;
+    }
+
+    /* =========================================================
+       NAVEGACIÓN SUPERIOR DE PERFILES (3 OPCIONES)
+       ========================================================= */
+    .role-nav {
+      background-color: var(--surface-gray);
+      border-bottom: 2px solid var(--surface-gray-alt);
+      padding: 0.75rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .role-nav-list {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+      list-style: none;
+    }
+
+    .role-tab {
+      width: 100%;
+      background-color: var(--bg-white);
+      border: 2px solid var(--border-gray);
+      color: var(--text-main);
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .role-tab:hover {
+      border-color: var(--accent-blue);
+      background-color: var(--accent-blue-soft);
+    }
+
+    .role-tab[aria-selected="true"] {
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: var(--bg-white);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* =========================================================
+       CONTENEDOR PRINCIPAL Y PANTALLAS
+       ========================================================= */
+    .main-container {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+      flex: 1;
+    }
+
+    .screen-panel {
+      display: none;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .screen-panel.active {
+      display: flex;
+    }
+
+    .card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-gray);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-gray {
+      background-color: var(--surface-gray);
+      border: 1px solid var(--border-gray);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .section-subtitle {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .ai-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background-color: var(--accent-blue-soft);
+      color: var(--accent-blue-dark);
+      border: 1px solid #bfdbfe;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* =========================================================
+       PANTALLA 1: COMPRADOR HABITUAL / OCASIONALES
+       ========================================================= */
+    .search-box-wrapper {
+      display: flex;
+      align-items: stretch;
+      border: 2px solid var(--accent-blue);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-white);
+      overflow: hidden;
+    }
+
+    .search-input {
+      flex: 1;
+      border: none;
+      padding: 0.85rem 1rem;
+      font-size: 1rem;
+      color: var(--text-main);
+      background: transparent;
+      min-width: 0;
+    }
+
+    .search-input:focus-visible {
+      outline: none;
+      background-color: var(--accent-blue-soft);
+    }
+
+    .search-btn {
+      background-color: var(--accent-blue);
+      color: var(--bg-white);
+      border: none;
+      padding: 0 1.25rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      font-weight: 700;
+    }
+
+    .search-btn:hover {
+      background-color: var(--accent-blue-dark);
+    }
+
+    .quick-jargon-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .chip-btn {
+      background-color: var(--surface-gray);
+      border: 1px solid var(--border-gray);
+      color: var(--text-main);
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    .ai-glossary-result {
+      margin-top: 1rem;
+      background-color: var(--accent-blue-soft);
+      border: 1px solid #93c5fd;
+      border-left: 5px solid var(--accent-blue);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+
+    .ai-glossary-result h3 {
+      font-size: 1.05rem;
+      color: var(--accent-blue-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .glossary-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.65rem;
+      margin-top: 0.65rem;
+      background-color: var(--bg-white);
+      padding: 0.75rem;
+      border-radius: 8px;
+      border: 1px solid #dbeafe;
+    }
+
+    .glossary-meta p {
+      font-size: 0.9rem;
+    }
+
+    .ripeness-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .product-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-gray);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .product-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .product-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .product-stall {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .product-price {
+      font-weight: 800;
+      color: var(--accent-blue);
+      font-size: 1.05rem;
+      white-space: nowrap;
+    }
+
+    .ripeness-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .ripeness-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .ripeness-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .ripeness-pill {
+      flex: 1 1 auto;
+      background-color: var(--surface-gray);
+      border: 1px solid var(--border-gray);
+      color: var(--text-main);
+      padding: 0.4rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .ripeness-pill[aria-checked="true"] {
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: var(--bg-white);
+    }
+
+    .btn-primary {
+      background-color: var(--accent-blue);
+      color: var(--bg-white);
+      border: none;
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      transition: background-color 0.15s;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-blue-dark);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-white);
+      color: var(--accent-blue);
+      border: 2px solid var(--accent-blue);
+      padding: 0.55rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--accent-blue-soft);
+    }
+
+    .repeat-orders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+
+    .order-history-box {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-gray);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .status-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .tag-confirmed {
+      background-color: var(--accent-blue-soft);
+      color: var(--accent-blue-dark);
+      border: 1px solid #93c5fd;
+    }
+
+    .tag-received {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
+    }
+
+    /* =========================================================
+       PANTALLA 2: DUEÑOS DE RESTAURANTES Y MENÚS
+       ========================================================= */
+    .expense-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .stat-box {
+      background-color: var(--surface-gray);
+      border: 1px solid var(--border-gray);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent-blue);
+      margin-top: 0.2rem;
+    }
+
+    .receipt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .receipt-item {
+      border: 1px solid var(--border-gray);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+      background-color: var(--bg-white);
+    }
+
+    .receipt-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .receipt-details {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border-gray);
+      font-size: 0.9rem;
+      color: var(--text-main);
+      display: none;
+    }
+
+    .receipt-details.open {
+      display: block;
+    }
+
+    .comparator-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .comp-cat-btn {
+      background-color: var(--surface-gray);
+      border: 1px solid var(--border-gray);
+      color: var(--text-main);
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .comp-cat-btn[aria-pressed="true"] {
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: var(--bg-white);
+    }
+
+    .ai-summary-banner {
+      background-color: var(--accent-blue-soft);
+      border: 1px solid #93c5fd;
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .stall-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .stall-offer-card {
+      border: 2px solid var(--border-gray);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      background-color: var(--bg-white);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .stall-offer-card.best-price {
+      border-color: var(--accent-blue);
+      background-color: var(--accent-blue-soft);
+    }
+
+    .best-badge {
+      display: inline-block;
+      background-color: var(--accent-blue);
+      color: var(--bg-white);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      margin-bottom: 0.35rem;
+    }
+
+    /* =========================================================
+       PANTALLA 3: VENDEDOR / DUEÑO DE PUESTO
+       ========================================================= */
+    .vendor-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .kpi-card {
+      background-color: var(--surface-gray);
+      border: 1px solid var(--border-gray);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+
+    .kpi-card.highlight {
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: var(--bg-white);
+    }
+
+    .kpi-card.highlight .stat-label {
+      color: #dbeafe;
+    }
+
+    .kpi-card.highlight .stat-value {
+      color: var(--bg-white);
+    }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-gray);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+      background-color: var(--bg-white);
+    }
+
+    th,
+    td {
+      padding: 0.75rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid var(--surface-gray-alt);
+      font-size: 0.92rem;
+    }
+
+    th {
+      background-color: var(--surface-gray);
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* =========================================================
+       PIE DE PÁGINA GLOBAL (DERECHOS DE AUTOR + SOPORTE AL CLIENTE)
+       ========================================================= */
+    .site-footer {
+      background-color: var(--surface-gray);
+      border-top: 2px solid var(--surface-gray-alt);
+      padding: 1.25rem 1rem;
+      margin-top: auto;
+    }
+
+    .footer-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .footer-copyright {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .footer-copyright span {
+      color: var(--accent-blue);
+    }
+
+    .footer-support {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-gray);
+      padding: 0.55rem 0.95rem;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+    }
+
+    .footer-support-title {
+      font-weight: 700;
+      color: var(--accent-blue-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .footer-support a {
+      color: var(--accent-blue);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .footer-support a:hover {
+      text-decoration: underline;
+    }
+
+    /* =========================================================
+       MODAL / CAJÓN DE CARRITO DE COMPRAS Y NOTIFICACIÓN LIVE
+       ========================================================= */
+    .cart-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(17, 24, 39, 0.5);
+      display: none;
+      justify-content: flex-end;
+      z-index: 50;
+    }
+
+    .cart-drawer-backdrop.open {
+      display: flex;
+    }
+
+    .cart-drawer {
+      background-color: var(--bg-white);
+      width: 100%;
+      max-width: 400px;
+      height: 100%;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-md);
+    }
+
+    .cart-items-list {
+      flex: 1;
+      overflow-y: auto;
+      margin: 1rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .cart-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem;
+      background-color: var(--surface-gray);
+      border-radius: 8px;
+    }
+
+    .toast-region {
+      position: fixed;
+      bottom: 1rem;
+      right: 1rem;
+      z-index: 60;
+      max-width: 340px;
+    }
+
+    .toast-msg {
+      background-color: var(--text-main);
+      color: var(--bg-white);
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      box-shadow: var(--shadow-md);
+      border-left: 4px solid var(--accent-blue);
+    }
+
+    /* =========================================================
+       RESPONSIVE MÓVIL RESPETANDO EL ORDEN VERTICAL DE BOCETOS
+       ========================================================= */
+    @media (max-width: 720px) {
+      .role-nav-list {
+        grid-template-columns: 1fr;
+      }
+
+      .role-tab {
+        padding: 0.65rem 0.75rem;
+        font-size: 0.92rem;
+      }
+
+      .brand-title {
+        font-size: 1.55rem;
+      }
+
+      .inclusive-container,
+      .footer-container {
+        justify-content: center;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       MARCO INCLUSIVO GLOBAL (IDIOMAS: ES, EN, QUECHUA, AYMARA + TAMAÑO TEXTO + CARRITO)
+       ========================================================= -->
+  <div class="inclusive-bar" role="region" aria-label="Opciones de accesibilidad, idioma y carrito">
+    <div class="inclusive-container">
+      <!-- Selector de Idioma Inclusivo -->
+      <div class="inclusive-group" role="group" aria-label="Selector de idioma">
+        <span class="inclusive-label" data-i18n="langLabel">Idioma:</span>
+        <button type="button" class="lang-btn" data-lang="es" aria-pressed="true">Español</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">English</button>
+        <button type="button" class="lang-btn" data-lang="qu" aria-pressed="false">Quechua</button>
+        <button type="button" class="lang-btn" data-lang="ay" aria-pressed="false">Aymara</button>
+      </div>
+
+      <!-- Adaptabilidad de Tamaño de Texto -->
+      <div class="inclusive-group" role="group" aria-label="Tamaño de texto">
+        <span class="inclusive-label" data-i18n="textSizeLabel">Texto:</span>
+        <button type="button" class="font-btn" data-scale="0.95" aria-pressed="false" aria-label="Texto pequeño">A-</button>
+        <button type="button" class="font-btn" data-scale="1" aria-pressed="true" aria-label="Texto normal">A</button>
+        <button type="button" class="font-btn" data-scale="1.15" aria-pressed="false" aria-label="Texto grande">A+</button>
+        <button type="button" class="font-btn" data-scale="1.3" aria-pressed="false" aria-label="Texto extra grande">A++</button>
+      </div>
+
+      <!-- Ícono de Carrito de Compras en todas las pantallas -->
+      <button type="button" class="cart-trigger" id="openCartBtn" aria-label="Abrir carrito de compras">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <span data-i18n="cartLabel">Carrito</span>
+        <span class="cart-badge" id="cartCount">2</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       LOGO MERCADO CERCA CENTRADO + SLOGAN EN TODAS LAS PANTALLAS
+       ========================================================= -->
+  <header class="brand-header">
+    <div class="brand-logo-wrap">
+      <div class="brand-mark">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+        </div>
+        <h1 class="brand-title">Mercado <span>Cerca</span></h1>
+      </div>
+      <p class="brand-slogan" data-i18n="slogan">El mercado de siempre, en una nueva experiencia digital</p>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       BARRA DE NAVEGACIÓN SUPERIOR CON LAS 3 OPCIONES DE PERFIL
+       ========================================================= -->
+  <nav class="role-nav" aria-label="Navegación principal por tipo de usuario">
+    <ul class="role-nav-list" role="tablist">
+      <li role="presentation">
+        <button
+          type="button"
+          class="role-tab"
+          role="tab"
+          id="tab-comprador"
+          aria-controls="screen-comprador"
+          aria-selected="true"
+          data-target="screen-comprador"
+          data-i18n="navBuyer"
+        >
+          Comprador Habitual/Ocasionales
+        </button>
+      </li>
+      <li role="presentation">
+        <button
+          type="button"
+          class="role-tab"
+          role="tab"
+          id="tab-restaurante"
+          aria-controls="screen-restaurante"
+          aria-selected="false"
+          data-target="screen-restaurante"
+          data-i18n="navRestaurant"
+        >
+          Dueños de Restaurantes/Menus
+        </button>
+      </li>
+      <li role="presentation">
+        <button
+          type="button"
+          class="role-tab"
+          role="tab"
+          id="tab-vendedor"
+          aria-controls="screen-vendedor"
+          aria-selected="false"
+          data-target="screen-vendedor"
+          data-i18n="navVendor"
+        >
+          Vendedores/Dueños de puestos
+        </button>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- =========================================================
+       CONTENIDO PRINCIPAL: 3 PANTALLAS NAVEGABLES
+       ========================================================= -->
+  <main class="main-container">
+    <!-- =======================================================
+         PANTALLA 1 — COMPRADOR HABITUAL / OCASIONALES
+         ======================================================= -->
+    <section
+      id="screen-comprador"
+      class="screen-panel active"
+      role="tabpanel"
+      aria-labelledby="tab-comprador"
+    >
+      <!-- Bloque 1: Buscador con Diccionario / Glosario inteligente -->
+      <article class="card">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="p1SearchTitle">Diccionario y glosario de productos del mercado</h2>
+          <span class="ai-badge" data-i18n="aiBadge">Simulación de IA</span>
+        </div>
+        <p class="section-subtitle" data-i18n="p1SearchDesc">
+          Busca por jerga, nombre popular o ingrediente. Si está registrado en otra categoría, te mostramos el nombre general, su categoría y recetas.
+        </p>
+
+        <form id="glossarySearchForm" class="search-box-wrapper" role="search">
+          <input
+            type="search"
+            id="glossaryInput"
+            class="search-input"
+            value="culantro"
+            placeholder="Ej. culantro, palta fuerte, choclo, ají amarillo..."
+            aria-label="Buscar producto por nombre o jerga"
+          />
+          <button type="submit" class="search-btn" aria-label="Buscar producto">
+            <span data-i18n="searchBtnText">Buscar</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+        </form>
+
+        <div class="quick-jargon-chips" aria-label="Ejemplos rápidos de búsqueda">
+          <span class="inclusive-label">Prueba con:</span>
+          <button type="button" class="chip-btn" data-query="culantro">"culantro" (sin coincidencia exacta)</button>
+          <button type="button" class="chip-btn" data-query="palta">"palta"</button>
+          <button type="button" class="chip-btn" data-query="yuyo">"yuyo"</button>
+          <button type="button" class="chip-btn" data-query="camote">"camote"</button>
+        </div>
+
+        <div id="glossaryResultBox" class="ai-glossary-result" aria-live="polite"></div>
+      </article>
+
+      <!-- Bloque 2: Elección de productos en su punto -->
+      <article class="card">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="p1RipenessTitle">Elección de productos en su punto</h2>
+        </div>
+        <p class="section-subtitle" data-i18n="p1RipenessDesc">
+          Elige exactamente cómo quieres tus frutas y verduras según el día en que las vas a cocinar o consumir.
+        </p>
+
+        <div class="ripeness-grid" id="ripenessProductsGrid"></div>
+      </article>
+
+      <!-- Bloque 3: Repetir compra anterior / frecuente + Etiquetado de usabilidad -->
+      <article class="card-gray">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="p1RepeatTitle">Volver a repetir tu anterior compra o compra frecuente</h2>
+        </div>
+        <p class="section-subtitle" data-i18n="p1RepeatDesc">
+          Ahorra tiempo repitiendo tu canasta habitual con seguimiento claro de estado.
+        </p>
+
+        <div class="repeat-orders-grid">
+          <div class="order-history-box">
+            <div class="status-tags">
+              <span class="status-tag tag-confirmed">✓ Confirmación de compra</span>
+              <span class="status-tag tag-received">✓ Pedido recibido</span>
+            </div>
+            <div>
+              <strong>Compra anterior — Canasta Familiar Semanal</strong>
+              <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.25rem;">
+                2 kg Papa amarilla, 1 kg Pollo entero, 3 unid. Palta fuerte (para hoy), 1 atado Cilantro fresco, 1 kg Tomate.
+              </p>
+              <p style="font-weight: 800; color: var(--accent-blue); margin-top: 0.35rem;">Total: S/ 38.50</p>
+            </div>
+            <button type="button" class="btn-primary repeat-order-btn" data-order="Canasta Familiar Semanal (S/ 38.50)" data-items="5">
+              Repetir anterior compra
+            </button>
+          </div>
+
+          <div class="order-history-box">
+            <div class="status-tags">
+              <span class="status-tag tag-confirmed">✓ Confirmación de compra</span>
+              <span class="status-tag tag-received">✓ Pedido recibido</span>
+            </div>
+            <div>
+              <strong>Compra frecuente — Desayuno y Jugos</strong>
+              <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.25rem;">
+                1 mano Plátano de seda (maduro), 2 kg Naranja de jugo, 1 papaya mediana, 1/2 kg Queso fresco de puesto.
+              </p>
+              <p style="font-weight: 800; color: var(--accent-blue); margin-top: 0.35rem;">Total: S/ 24.00</p>
+            </div>
+            <button type="button" class="btn-primary repeat-order-btn" data-order="Desayuno y Jugos Frecuente (S/ 24.00)" data-items="4">
+              Repetir compra frecuente
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- =======================================================
+         PANTALLA 2 — DUEÑOS DE RESTAURANTES Y MENÚS
+         ======================================================= -->
+    <section
+      id="screen-restaurante"
+      class="screen-panel"
+      role="tabpanel"
+      aria-labelledby="tab-restaurante"
+    >
+      <!-- Bloque 1: Cuadro de recibos y gastos en S/ del mes -->
+      <article class="card">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="p2ExpensesTitle">Recibos y gastos del mes (en Soles — S/)</h2>
+        </div>
+        <p class="section-subtitle" data-i18n="p2ExpensesDesc">
+          Control contable con comprobante de pago y todos los detalles de compra por puesto para tu restaurante o menú diario.
+        </p>
+
+        <div class="expense-summary-grid">
+          <div class="stat-box">
+            <div class="stat-label">Gasto acumulado del mes</div>
+            <div class="stat-value">S/ 4,820.50</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Comprobantes emitidos</div>
+            <div class="stat-value">18 recibos</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Ahorro comparando puestos</div>
+            <div class="stat-value">S/ 412.00</div>
+          </div>
+        </div>
+
+        <div class="receipt-list" id="restaurantReceiptsList">
+          <div class="receipt-item">
+            <div class="receipt-header">
+              <div>
+                <strong>Comprobante #MC-2026-089 — Abastecimiento Menú Marino</strong>
+                <div style="font-size: 0.85rem; color: var(--text-muted);">Fecha: 09 Dic 2026 · Puesto 14 "Mar y Costa" · Pagado con Yape/Transferencia</div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <span style="font-weight: 800; color: var(--accent-blue); font-size: 1.1rem;">S/ 345.00</span>
+                <button type="button" class="btn-secondary toggle-receipt-btn" aria-expanded="false" aria-controls="rec-det-1">
+                  Ver comprobante
+                </button>
+              </div>
+            </div>
+            <div id="rec-det-1" class="receipt-details">
+              <p><strong>RUC Emisor:</strong> 10458923114 — Puesto 14 "Mar y Costa"</p>
+              <p><strong>Detalle de compra:</strong></p>
+              <ul style="margin-left: 1.2rem; margin-top: 0.3rem;">
+                <li>12 kg Filete de bonito fresco × S/ 16.50 = S/ 198.00</li>
+                <li>10 kg Limón sutil (bolsa mayorista) × S/ 4.20 = S/ 42.00</li>
+                <li>15 kg Cebolla roja seleccionada × S/ 3.50 = S/ 52.50</li>
+                <li>7 kg Camote morado × S/ 2.50 = S/ 17.50</li>
+                <li>Insumos varios (ají limo, culantro, hielo) = S/ 35.00</li>
+              </ul>
+              <p style="margin-top: 0.4rem;"><strong>Estado:</strong> Comprobante electrónico validado · Entrega puntual 06:30 a. m.</p>
+            </div>
+          </div>
+
+          <div class="receipt-item">
+            <div class="receipt-header">
+              <div>
+                <strong>Comprobante #MC-2026-084 — Insumos Menú Criollo</strong>
+                <div style="font-size: 0.85rem; color: var(--text-muted);">Fecha: 06 Dic 2026 · Puesto 05 "Avícola San Martín" · Pagado en Efectivo</div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <span style="font-weight: 800; color: var(--accent-blue); font-size: 1.1rem;">S/ 289.50</span>
+                <button type="button" class="btn-secondary toggle-receipt-btn" aria-expanded="false" aria-controls="rec-det-2">
+                  Ver comprobante
+                </button>
+              </div>
+            </div>
+            <div id="rec-det-2" class="receipt-details">
+              <p><strong>RUC Emisor:</strong> 10293847561 — Puesto 05 "Avícola San Martín"</p>
+              <p><strong>Detalle de compra:</strong></p>
+              <ul style="margin-left: 1.2rem; margin-top: 0.3rem;">
+                <li>20 kg Pollo eviscerado fresco × S/ 9.80 = S/ 196.00</li>
+                <li>15 kg Papa blanca Yungay × S/ 2.30 = S/ 34.50</li>
+                <li>10 kg Arroz extra superior × S/ 3.90 = S/ 39.00</li>
+                <li>Verduras de aderezo (tomate, zanahoria, ajo) = S/ 20.00</li>
+              </ul>
+              <p style="margin-top: 0.4rem;"><strong>Estado:</strong> Comprobante electrónico validado · Entrega puntual 07:00 a. m.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bloque 2: Interacción de IA — Resumen y comparativa de precios de varios puestos -->
+      <article class="card-gray">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="p2CompareTitle">Comparativa de precios por puesto</h2>
+          <span class="ai-badge" data-i18n="aiBadge">Simulación de IA</span>
+        </div>
+        <p class="section-subtitle" data-i18n="p2CompareDesc">
+          Selecciona un insumo clave (pescado, limón, pollo, frutas) para comparar precios entre puestos y elegir la mejor opción.
+        </p>
+
+        <div class="comparator-controls" role="group" aria-label="Seleccionar producto para comparar precios">
+          <button type="button" class="comp-cat-btn" data-product="pescado" aria-pressed="true">Pescado (Bonito/kg)</button>
+          <button type="button" class="comp-cat-btn" data-product="limon" aria-pressed="false">Limón sutil (kg)</button>
+          <button type="button" class="comp-cat-btn" data-product="pollo" aria-pressed="false">Pollo entero (kg)</button>
+          <button type="button" class="comp-cat-btn" data-product="frutas" aria-pressed="false">Frutas surtidas (jaba)</button>
+        </div>
+
+        <div id="aiCompareSummary" class="ai-summary-banner" aria-live="polite"></div>
+
+        <div id="stallCompareGrid" class="stall-compare-grid"></div>
+      </article>
+    </section>
+
+    <!-- =======================================================
+         PANTALLA 3 — VENDEDOR / DUEÑO DE PUESTO
+         ======================================================= -->
+    <section
+      id="screen-vendedor"
+      class="screen-panel"
+      role="tabpanel"
+      aria-labelledby="tab-vendedor"
+    >
+      <!-- Bloque 1: Cuadro de ventas con las ganancias -->
+      <article class="card">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="p3SalesTitle">Cuadro de ventas y ganancias del puesto</h2>
+          <span style="font-size: 0.85rem; font-weight: 700; color: var(--accent-blue);">Puesto #08 — "Verduras y Hierbas Doña Rosa"</span>
+        </div>
+        <p class="section-subtitle" data-i18n="p3SalesDesc">
+          Resumen en tiempo real de tus ingresos brutos, ganancia neta y pedidos atendidos en el mes.
+        </p>
+
+        <div class="vendor-kpi-grid">
+          <div class="kpi-card highlight">
+            <div class="stat-label">Ganancia neta del mes</div>
+            <div class="stat-value">S/ 3,490.00</div>
+            <div style="font-size: 0.82rem; margin-top: 0.25rem; color: #dbeafe;">+14% respecto al mes pasado</div>
+          </div>
+          <div class="kpi-card">
+            <div class="stat-label">Ventas brutas totales</div>
+            <div class="stat-value">S/ 5,120.80</div>
+            <div style="font-size: 0.82rem; margin-top: 0.25rem; color: var(--text-muted);">142 pedidos completados</div>
+          </div>
+          <div class="kpi-card">
+            <div class="stat-label">Ventas de hoy</div>
+            <div class="stat-value">S/ 264.50</div>
+            <div style="font-size: 0.82rem; margin-top: 0.25rem; color: var(--text-muted);">11 clientes atendidos</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bloque 2: Glosario de los pedidos que has tenido a lo largo del mes -->
+      <article class="card-gray">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="p3OrdersTitle">Glosario de pedidos a lo largo del mes</h2>
+          <div>
+            <label for="vendorStatusFilter" class="inclusive-label" style="margin-right: 0.4rem;">Filtrar:</label>
+            <select id="vendorStatusFilter" style="padding: 0.35rem 0.6rem; border-radius: 6px; border: 1px solid var(--border-gray); background: var(--bg-white);">
+              <option value="todos">Todos los pedidos</option>
+              <option value="Entregado">Entregado</option>
+              <option value="En preparación">En preparación</option>
+            </select>
+          </div>
+        </div>
+        <p class="section-subtitle" data-i18n="p3OrdersDesc">
+          Historial detallado de compradores habituales y restaurantes que solicitaron productos a tu puesto este mes.
+        </p>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Fecha</th>
+                <th>Cliente / Perfil</th>
+                <th>Detalle del pedido (en su punto)</th>
+                <th>Monto (S/)</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="vendorOrdersTbody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       PIE DE PÁGINA GLOBAL: DERECHOS DE AUTOR Y SOPORTE AL CLIENTE
+       ========================================================= -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <div class="footer-copyright">
+        © 2026 Mercado Cerca — Derechos de autor: <span>Alonso Cuenca - u202519472</span>
+      </div>
+
+      <div class="footer-support" aria-label="Contacto de soporte al cliente">
+        <span class="footer-support-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span data-i18n="supportTitle">Soporte al cliente:</span>
+        </span>
+        <a href="mailto:soporte@mercadocerca.pe">soporte@mercadocerca.pe</a>
+        <span aria-hidden="true">·</span>
+        <a href="tel:+51016408920">(01) 640-8920 / WhatsApp +51 987 654 321</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       CAJÓN LATERAL DE CARRITO DE COMPRAS
+       ========================================================= -->
+  <div id="cartDrawerBackdrop" class="cart-drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
+    <div class="cart-drawer">
+      <div>
+        <div class="section-header">
+          <h2 id="cartDrawerTitle" class="section-title">Tu Carrito — Mercado Cerca</h2>
+          <button type="button" id="closeCartBtn" class="lang-btn" aria-label="Cerrar carrito">✕ Cerrar</button>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">Productos seleccionados de tus puestos de confianza.</p>
+      </div>
+
+      <div id="cartItemsList" class="cart-items-list"></div>
+
+      <div>
+        <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 1.1rem; margin-bottom: 0.75rem;">
+          <span>Total estimado:</span>
+          <span id="cartTotalAmount" style="color: var(--accent-blue);">S/ 9.00</span>
+        </div>
+        <button type="button" id="confirmCartOrderBtn" class="btn-primary">Confirmar pedido en el mercado</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Región accesible para mensajes de confirmación -->
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+
+  <script>
+    /* =========================================================
+       1. DATOS DE EJEMPLO Y DICCIONARIOS
+       ========================================================= */
+    const glossaryDictionary = {
+      culantro: {
+        exactFound: false,
+        searched: "culantro",
+        suggestedName: "Cilantro fresco (atado de 100 g)",
+        category: "Hierbas aromáticas y verduras de hoja",
+        recipes: "Arroz con pollo, seco de carne, ceviche clásico, aguadito de pollo y sopas criollas.",
+        price: 1.50,
+        stall: "Puesto 08 — Doña Rosa"
+      },
+      palta: {
+        exactFound: true,
+        searched: "palta",
+        suggestedName: "Palta Fuerte / Hass seleccionada (kg)",
+        category: "Frutas y hortalizas frescas",
+        recipes: "Palta rellena, ensalada fresca, pan con palta para el desayuno y causa rellena.",
+        price: 7.50,
+        stall: "Puesto 12 — Frutas El Valle"
+      },
+      yuyo: {
+        exactFound: false,
+        searched: "yuyo",
+        suggestedName: "Alga marina fresca / Cochayuyo (porción 200 g)",
+        category: "Productos marinos y acompañamientos de pescadería",
+        recipes: "Guarnición para ceviche mixto, leche de tigre y sudado de pescado.",
+        price: 2.00,
+        stall: "Puesto 14 — Mar y Costa"
+      },
+      camote: {
+        exactFound: true,
+        searched: "camote",
+        suggestedName: "Camote morado y amarillo seleccionado (kg)",
+        category: "Tubérculos y raíces",
+        recipes: "Ceviche tradicional, chicharrón de cerdo, camote glaseado y puré.",
+        price: 2.80,
+        stall: "Puesto 03 — Tubérculos del Centro"
+      }
+    };
+
+    const ripenessCatalog = [
+      {
+        id: "prod-palta",
+        name: "Palta Fuerte (1 kg)",
+        stall: "Puesto 12 — Frutas El Valle",
+        price: 7.50,
+        options: ["Verde (en 3 días)", "En su punto (hoy)", "Madura (suave)"],
+        selectedOption: "En su punto (hoy)"
+      },
+      {
+        id: "prod-platano",
+        name: "Plátano de Seda (1 mano)",
+        stall: "Puesto 12 — Frutas El Valle",
+        price: 4.50,
+        options: ["Pintón (firme)", "En su punto (hoy)", "Bien maduro (jugo)"],
+        selectedOption: "En su punto (hoy)"
+      },
+      {
+        id: "prod-tomate",
+        name: "Tomate Italiano (1 kg)",
+        stall: "Puesto 08 — Doña Rosa",
+        price: 3.80,
+        options: ["Firme (ensalada)", "En su punto (hoy)", "Maduro (aderezo/salsa)"],
+        selectedOption: "Firme (ensalada)"
+      }
+    ];
+
+    const restaurantComparisonData = {
+      pescado: {
+        label: "Pescado (Filete de bonito por kg)",
+        summary: "El Puesto 14 'Mar y Costa' ofrece el menor precio mayorista hoy (S/ 16.50/kg), ahorrando S/ 2.30 por kg frente al promedio del mercado.",
+        offers: [
+          { stall: "Puesto 14 — Mar y Costa", price: 16.50, unit: "kg", note: "Fresco del día · Stock: 45 kg", best: true },
+          { stall: "Puesto 16 — Pescadería Azul", price: 18.00, unit: "kg", note: "Fileteado sin espinas · Stock: 30 kg", best: false },
+          { stall: "Puesto 19 — Puerto Norte", price: 18.80, unit: "kg", note: "Incluye hielo para traslado · Stock: 25 kg", best: false }
+        ]
+      },
+      limon: {
+        label: "Limón sutil (Bolsa mayorista por kg)",
+        summary: "El Puesto 04 'Cítricos del Norte' tiene el mejor precio en limón jugoso (S/ 4.20/kg) ideal para cevicherías y menús.",
+        offers: [
+          { stall: "Puesto 04 — Cítricos del Norte", price: 4.20, unit: "kg", note: "Limón verde con bastante jugo", best: true },
+          { stall: "Puesto 08 — Doña Rosa", price: 4.60, unit: "kg", note: "Seleccionado tamaño parejo", best: false },
+          { stall: "Puesto 11 — Verduras Express", price: 4.90, unit: "kg", note: "Entrega inmediata a local", best: false }
+        ]
+      },
+      pollo: {
+        label: "Pollo entero eviscerado (por kg)",
+        summary: "El Puesto 05 'Avícola San Martín' lidera con S/ 9.80/kg por compras desde 10 kg para restaurantes.",
+        offers: [
+          { stall: "Puesto 05 — Avícola San Martín", price: 9.80, unit: "kg", note: "Pollo fresco de granja · Trozado gratis", best: true },
+          { stall: "Puesto 02 — Granja Dorada", price: 10.20, unit: "kg", note: "Peso exacto certificado", best: false },
+          { stall: "Puesto 09 — Avícola El Sol", price: 10.50, unit: "kg", note: "Disponible todo el día", best: false }
+        ]
+      },
+      frutas: {
+        label: "Frutas surtidas para refresco y postre (Jaba 10 kg)",
+        summary: "El Puesto 12 'Frutas El Valle' ofrece la jaba surtida (piña, maracuyá y papaya) a S/ 28.00.",
+        offers: [
+          { stall: "Puesto 12 — Frutas El Valle", price: 28.00, unit: "jaba", note: "Piña golden + maracuyá + papaya", best: true },
+          { stall: "Puesto 15 — Huerta Fresca", price: 31.50, unit: "jaba", note: "Fruta seleccionada en su punto", best: false },
+          { stall: "Puesto 18 — Frutería Central", price: 33.00, unit: "jaba", note: "Incluye bolsas de despacho", best: false }
+        ]
+      }
+    };
+
+    const vendorMonthlyOrders = [
+      { code: "PED-412", date: "10 Dic 2026", client: "María López (Comprador Habitual)", detail: "1 kg Tomate firme, 1 atado Cilantro, 2 kg Papa amarilla", amount: 14.50, status: "En preparación" },
+      { code: "PED-411", date: "10 Dic 2026", client: "Restaurante El Buen Sabor (Menú)", detail: "10 kg Limón sutil, 8 kg Cebolla roja, 3 atados Cilantro", amount: 74.50, status: "Entregado" },
+      { code: "PED-408", date: "09 Dic 2026", client: "Carlos Mendoza (Comprador Ocasional)", detail: "3 unid. Palta fuerte (para hoy), 1 kg Zanahoria", amount: 11.20, status: "Entregado" },
+      { code: "PED-403", date: "08 Dic 2026", client: "Cevichería Puerto Rico (Restaurante)", detail: "15 kg Limón sutil, 5 kg Ají limo, 4 kg Camote morado", amount: 98.00, status: "Entregado" },
+      { code: "PED-397", date: "07 Dic 2026", client: "Elena Quispe (Comprador Habitual)", detail: "Canasta semanal verduras surtidas en su punto", amount: 32.00, status: "Entregado" }
+    ];
+
+    /* =========================================================
+       2. INTERNACIONALIZACIÓN INCLUSIVA (ES, EN, QUECHUA, AYMARA)
+       ========================================================= */
+    const translations = {
+      es: {
+        langLabel: "Idioma:",
+        textSizeLabel: "Texto:",
+        cartLabel: "Carrito",
+        slogan: "El mercado de siempre, en una nueva experiencia digital",
+        navBuyer: "Comprador Habitual/Ocasionales",
+        navRestaurant: "Dueños de Restaurantes/Menus",
+        navVendor: "Vendedores/Dueños de puestos",
+        aiBadge: "Simulación de IA",
+        searchBtnText: "Buscar",
+        supportTitle: "Soporte al cliente:",
+        p1SearchTitle: "Diccionario y glosario de productos del mercado",
+        p1SearchDesc: "Busca por jerga, nombre popular o ingrediente. Si está registrado en otra categoría, te mostramos el nombre general, su categoría y recetas.",
+        p1RipenessTitle: "Elección de productos en su punto",
+        p1RipenessDesc: "Elige exactamente cómo quieres tus frutas y verduras según el día en que las vas a cocinar o consumir.",
+        p1RepeatTitle: "Volver a repetir tu anterior compra o compra frecuente",
+        p1RepeatDesc: "Ahorra tiempo repitiendo tu canasta habitual con seguimiento claro de estado.",
+        p2ExpensesTitle: "Recibos y gastos del mes (en Soles — S/)",
+        p2ExpensesDesc: "Control contable con comprobante de pago y todos los detalles de compra por puesto para tu restaurante o menú diario.",
+        p2CompareTitle: "Comparativa de precios por puesto",
+        p2CompareDesc: "Selecciona un insumo clave (pescado, limón, pollo, frutas) para comparar precios entre puestos y elegir la mejor opción.",
+        p3SalesTitle: "Cuadro de ventas y ganancias del puesto",
+        p3SalesDesc: "Resumen en tiempo real de tus ingresos brutos, ganancia neta y pedidos atendidos en el mes.",
+        p3OrdersTitle: "Glosario de pedidos a lo largo del mes",
+        p3OrdersDesc: "Historial detallado de compradores habituales y restaurantes que solicitaron productos a tu puesto este mes."
+      },
+      en: {
+        langLabel: "Language:",
+        textSizeLabel: "Text:",
+        cartLabel: "Cart",
+        slogan: "The traditional market, in a new digital experience",
+        navBuyer: "Regular/Occasional Shopper",
+        navRestaurant: "Restaurant & Menu Owners",
+        navVendor: "Vendors / Stall Owners",
+        aiBadge: "AI Simulation",
+        searchBtnText: "Search",
+        supportTitle: "Customer support:",
+        p1SearchTitle: "Market Product Dictionary & Glossary",
+        p1SearchDesc: "Search by slang or local name. If registered under another category, we show the standard name, category, and recipes.",
+        p1RipenessTitle: "Choose Produce at Your Preferred Ripeness",
+        p1RipenessDesc: "Select the exact ripeness for your fruits and vegetables based on when you plan to cook them.",
+        p1RepeatTitle: "Repeat Previous or Frequent Purchase",
+        p1RepeatDesc: "Save time by reordering your regular basket with clear order confirmation and delivery status.",
+        p2ExpensesTitle: "Monthly Receipts & Expenses (in Soles — S/)",
+        p2ExpensesDesc: "Accounting control with payment receipts and full stall purchase details for your restaurant.",
+        p2CompareTitle: "Stall Price Comparison",
+        p2CompareDesc: "Select a key ingredient (fish, lime, chicken, fruits) to compare stall prices and pick the best deal.",
+        p3SalesTitle: "Stall Sales & Profit Dashboard",
+        p3SalesDesc: "Real-time summary of gross sales, net profit, and monthly orders fulfilled.",
+        p3OrdersTitle: "Monthly Orders Glossary",
+        p3OrdersDesc: "Detailed log of regular shoppers and restaurants that ordered from your stall this month."
+      },
+      qu: {
+        langLabel: "Simi:",
+        textSizeLabel: "Qillqa:",
+        cartLabel: "Apana",
+        slogan: "Ñawpaqmantapacha qhatu, musuq digital kawsaypi",
+        navBuyer: "Sapa kuti Rantiqkuna",
+        navRestaurant: "Mikhuna Wasiyuqkuna",
+        navVendor: "Qhatuqkuna / Puesto Yuqkuna",
+        aiBadge: "IA Yachapay",
+        searchBtnText: "Maskay",
+        supportTitle: "Rantiq yanapay:",
+        p1SearchTitle: "Qhatu rurukunap simi taqen",
+        p1SearchDesc: "Rurukunata sutinwan maskay. Huk sutipi qillqasqa kaptinqa, chiqaq sutinta, categoríanta, yanuna recetakunatawan rikuchisunki.",
+        p1RipenessTitle: "Puqusqanman hina rurukuna akllay",
+        p1RipenessDesc: "Hayk'aq yanunaykipaq hina rurukunata akllay (q'umir, chayllaraq puqusqa, allin puqusqa).",
+        p1RepeatTitle: "Ñawpaq rantisqaykita wakmanta rantiy",
+        p1RepeatDesc: "Sapa kuti rantisqaykita utqaylla wakmanta mañakuy.",
+        p2ExpensesTitle: "Killapi rantisqa recibokuna qullqipas (S/)",
+        p2ExpensesDesc: "Mikhuna wasiykipaq llapa rantisqa comprobantekuna.",
+        p2CompareTitle: "Puestokunapi chaninkuna tupachiy",
+        p2CompareDesc: "Challwa, limón, wallpa, rurukuna chaninkunata tupachispa aswan allin chaninta akllay.",
+        p3SalesTitle: "Puestoykipi rantisqakuna gananciakunapas",
+        p3SalesDesc: "Kay killapi hayk'a qullqi yaykusqanta qhaway.",
+        p3OrdersTitle: "Killantinpi mañakuykuna qillqasqa",
+        p3OrdersDesc: "Sapa kuti rantiqkunap mikhuna wasikunap mañakusqan."
+      },
+      ay: {
+        langLabel: "Aru:",
+        textSizeLabel: "Qillqa:",
+        cartLabel: "Apaña",
+        slogan: "Nayra qhatu, machaq digital saräwina",
+        navBuyer: "Sapa kuti Alasirinaka",
+        navRestaurant: "Manq'a Utaninaka",
+        navVendor: "Aljirinaka / Puesto Utaninaka",
+        aiBadge: "IA Yant'awi",
+        searchBtnText: "Thaqhaña",
+        supportTitle: "Alasirinakaru yanapt'aña:",
+        p1SearchTitle: "Qhatu achunakana aru pirwa",
+        p1SearchDesc: "Achunaka sutipampi thaqham. Yaqha sutimpi qillqatächi ukhaxa, chiqa sutipa ukat phayañanakapa uñacht'ayätam.",
+        p1RipenessTitle: "Puqutarjama achunaka ajlliña",
+        p1RipenessDesc: "Kunapachatix phayañ munta ukarjama achunaka ajllim.",
+        p1RepeatTitle: "Nayra alasita wasitat alasiña",
+        p1RepeatDesc: "Sapa kuti alasitanakama jank'aki wasitat mayim.",
+        p2ExpensesTitle: "Phaxsin alasita recibonaka qullqimp (S/)",
+        p2ExpensesDesc: "Manq'a utamataki taqpacha comprobantenaka uñjaña.",
+        p2CompareTitle: "Puestonakana chaninaka uñakipaña",
+        p2CompareDesc: "Chawlla, limón, wallpa, achunaka chaninaka uñakipasina juk'amp suma chani ajllim.",
+        p3SalesTitle: "Puestomana aljatanaka ganancianakamp",
+        p3SalesDesc: "Aka phaxsin qawqha qullqis manti uk uñjam.",
+        p3OrdersTitle: "Phaxsin mayitanaka qillqata",
+        p3OrdersDesc: "Alasirinakana manq'a utanaka mayitanakapa."
+      }
+    };
+
+    /* =========================================================
+       3. ESTADO DE LA APLICACIÓN
+       ========================================================= */
+    let cartItems = [
+      { name: "Palta Fuerte — En su punto (hoy)", stall: "Puesto 12", price: 7.50 },
+      { name: "Cilantro fresco (atado)", stall: "Puesto 08", price: 1.50 }
+    ];
+
+    /* =========================================================
+       4. FUNCIONES DE UTILIDAD Y RENDERIZADO
+       ========================================================= */
+    function showToast(message) {
+      const region = document.getElementById("toastRegion");
+      region.innerHTML = `<div class="toast-msg">${message}</div>`;
+      setTimeout(() => {
+        if (region.firstChild) region.innerHTML = "";
+      }, 3400);
+    }
+
+    function updateCartUI() {
+      const countBadge = document.getElementById("cartCount");
+      const listEl = document.getElementById("cartItemsList");
+      const totalEl = document.getElementById("cartTotalAmount");
+
+      countBadge.textContent = cartItems.length;
+      listEl.innerHTML = "";
+
+      if (cartItems.length === 0) {
+        listEl.innerHTML = `<p style="color: var(--text-muted); text-align: center; padding: 1.5rem 0;">Tu carrito está vacío.</p>`;
+        totalEl.textContent = "S/ 0.00";
+        return;
+      }
+
+      let total = 0;
+      cartItems.forEach((item, index) => {
+        total += item.price;
+        const row = document.createElement("div");
+        row.className = "cart-item-row";
+        row.innerHTML = `
+          <div>
+            <div style="font-weight: 700; font-size: 0.92rem;">${item.name}</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted);">${item.stall} · S/ ${item.price.toFixed(2)}</div>
+          </div>
+          <button type="button" class="lang-btn" data-remove-idx="${index}" aria-label="Quitar ${item.name}">Quitar</button>
+        `;
+        listEl.appendChild(row);
+      });
+
+      totalEl.textContent = `S/ ${total.toFixed(2)}`;
+    }
+
+    function addToCart(name, stall, price) {
+      cartItems.push({ name, stall, price });
+      updateCartUI();
+      showToast(`Agregado al carrito: ${name} (S/ ${price.toFixed(2)})`);
+    }
+
+    /* Renderizado Pantalla 1: Buscador Glosario (Simulación de IA) */
+    function renderGlossarySearch(rawQuery) {
+      const box = document.getElementById("glossaryResultBox");
+      const q = (rawQuery || "").trim().toLowerCase();
+
+      if (!q) {
+        box.innerHTML = `<p>Escribe el nombre o jerga de un producto (por ejemplo: <strong>culantro</strong>) y presiona la lupa.</p>`;
+        return;
+      }
+
+      const entry = glossaryDictionary[q];
+
+      if (entry && !entry.exactFound) {
+        box.innerHTML = `
+          <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.35rem;">
+            Sin resultados exactos para <strong>"${rawQuery}"</strong> en el catálogo literal.
+          </p>
+          <h3>Quizás quisiste decir: ${entry.suggestedName}</h3>
+          <div class="glossary-meta">
+            <p><strong>Nombre general:</strong> ${entry.suggestedName}</p>
+            <p><strong>Categoría registrada:</strong> ${entry.category}</p>
+            <p><strong>Recetas donde se usa:</strong> ${entry.recipes}</p>
+          </div>
+          <div style="margin-top: 0.75rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;">
+            <span style="font-weight: 700; color: var(--accent-blue);">${entry.stall} · S/ ${entry.price.toFixed(2)}</span>
+            <button type="button" class="btn-secondary" id="addGlossaryItemBtn">Agregar al carrito</button>
+          </div>
+        `;
+        document.getElementById("addGlossaryItemBtn").addEventListener("click", () => {
+          addToCart(entry.suggestedName, entry.stall, entry.price);
+        });
+      } else if (entry && entry.exactFound) {
+        box.innerHTML = `
+          <h3>Resultado encontrado: ${entry.suggestedName}</h3>
+          <div class="glossary-meta">
+            <p><strong>Nombre general:</strong> ${entry.suggestedName}</p>
+            <p><strong>Categoría:</strong> ${entry.category}</p>
+            <p><strong>Recetas donde se usa:</strong> ${entry.recipes}</p>
+          </div>
+          <div style="margin-top: 0.75rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;">
+            <span style="font-weight: 700; color: var(--accent-blue);">${entry.stall} · S/ ${entry.price.toFixed(2)}</span>
+            <button type="button" class="btn-secondary" id="addGlossaryItemBtn">Agregar al carrito</button>
+          </div>
+        `;
+        document.getElementById("addGlossaryItemBtn").addEventListener("click", () => {
+          addToCart(entry.suggestedName, entry.stall, entry.price);
+        });
+      } else {
+        box.innerHTML = `
+          <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.35rem;">
+            Sin coincidencia literal para <strong>"${rawQuery}"</strong>.
+          </p>
+          <h3>Quizás quisiste decir: Verduras y hierbas frescas surtidas de estación</h3>
+          <div class="glossary-meta">
+            <p><strong>Nombre general:</strong> Atado de hierbas y verduras de aderezo</p>
+            <p><strong>Categoría registrada:</strong> Hortalizas y hierbas aromáticas</p>
+            <p><strong>Recetas donde se usa:</strong> Sopas caseras, guisos criollos, saltados y ensaladas frescas.</p>
+          </div>
+        `;
+      }
+    }
+
+    /* Renderizado Pantalla 1: Productos en su punto */
+    function renderRipenessProducts() {
+      const grid = document.getElementById("ripenessProductsGrid");
+      grid.innerHTML = "";
+
+      ripenessCatalog.forEach((prod, pIdx) => {
+        const card = document.createElement("div");
+        card.className = "product-card";
+
+        const pillsHTML = prod.options
+          .map(
+            (opt) => `
+            <button
+              type="button"
+              class="ripeness-pill"
+              role="radio"
+              aria-checked="${prod.selectedOption === opt}"
+              data-prod-idx="${pIdx}"
+              data-opt="${opt}"
+            >${opt}</button>
+          `
+          )
+          .join("");
+
+        card.innerHTML = `
+          <div>
+            <div class="product-top">
+              <div>
+                <div class="product-name">${prod.name}</div>
+                <div class="product-stall">${prod.stall}</div>
+              </div>
+              <div class="product-price">S/ ${prod.price.toFixed(2)}</div>
+            </div>
+            <div class="ripeness-options" style="margin-top: 0.75rem;">
+              <span class="ripeness-label">Elige el punto exacto:</span>
+              <div class="ripeness-pills" role="radiogroup" aria-label="Punto de maduración para ${prod.name}">
+                ${pillsHTML}
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn-primary add-ripeness-btn" data-prod-idx="${pIdx}">
+            Agregar en su punto
+          </button>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    /* Renderizado Pantalla 2: Comparativa de precios (Simulación de IA) */
+    function renderRestaurantComparison(productKey) {
+      const data = restaurantComparisonData[productKey];
+      const summaryEl = document.getElementById("aiCompareSummary");
+      const gridEl = document.getElementById("stallCompareGrid");
+
+      summaryEl.innerHTML = `<strong>Resumen Simulación de IA (${data.label}):</strong> ${data.summary}`;
+      gridEl.innerHTML = "";
+
+      data.offers.forEach((offer) => {
+        const card = document.createElement("div");
+        card.className = `stall-offer-card ${offer.best ? "best-price" : ""}`;
+        card.innerHTML = `
+          <div>
+            ${offer.best ? `<span class="best-badge">★ Mejor precio recomendado</span>` : ""}
+            <div style="font-weight: 700; font-size: 1.02rem;">${offer.stall}</div>
+            <div style="font-size: 1.35rem; font-weight: 800; color: var(--accent-blue); margin: 0.35rem 0;">
+              S/ ${offer.price.toFixed(2)} <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted);">/ ${offer.unit}</span>
+            </div>
+            <p style="font-size: 0.86rem; color: var(--text-muted);">${offer.note}</p>
+          </div>
+          <button
+            type="button"
+            class="${offer.best ? "btn-primary" : "btn-secondary"} select-stall-offer-btn"
+            data-name="${data.label}"
+            data-stall="${offer.stall}"
+            data-price="${offer.price}"
+          >
+            Elegir este puesto
+          </button>
+        `;
+        gridEl.appendChild(card);
+      });
+    }
+
+    /* Renderizado Pantalla 3: Glosario de pedidos del mes del vendedor */
+    function renderVendorOrders(filterStatus = "todos") {
+      const tbody = document.getElementById("vendorOrdersTbody");
+      tbody.innerHTML = "";
+
+      const filtered = vendorMonthlyOrders.filter((o) =>
+        filterStatus === "todos" ? true : o.status === filterStatus
+      );
+
+      filtered.forEach((order) => {
+        const tr = document.createElement("tr");
+        const isDelivered = order.status === "Entregado";
+        tr.innerHTML = `
+          <td><strong>${order.code}</strong></td>
+          <td>${order.date}</td>
+          <td>${order.client}</td>
+          <td>${order.detail}</td>
+          <td><strong>S/ ${order.amount.toFixed(2)}</strong></td>
+          <td>
+            <span class="status-tag ${isDelivered ? "tag-received" : "tag-confirmed"}">
+              ${order.status}
+            </span>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    /* =========================================================
+       5. EVENTOS DE NAVEGACIÓN, ACCESIBILIDAD E INTERACCIÓN
+       ========================================================= */
+    document.addEventListener("DOMContentLoaded", () => {
+      renderGlossarySearch("culantro");
+      renderRipenessProducts();
+      renderRestaurantComparison("pescado");
+      renderVendorOrders("todos");
+      updateCartUI();
+
+      // 1. Navegación entre las 3 pantallas
+      const roleTabs = document.querySelectorAll(".role-tab");
+      const panels = document.querySelectorAll(".screen-panel");
+
+      roleTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          roleTabs.forEach((t) => t.setAttribute("aria-selected", "false"));
+          panels.forEach((p) => p.classList.remove("active"));
+
+          tab.setAttribute("aria-selected", "true");
+          const targetId = tab.getAttribute("data-target");
+          document.getElementById(targetId).classList.add("active");
+        });
+      });
+
+      // 2. Selector de Idioma Inclusivo (ES, EN, QU, AY)
+      const langBtns = document.querySelectorAll(".lang-btn[data-lang]");
+      langBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const lang = btn.getAttribute("data-lang");
+          langBtns.forEach((b) => b.setAttribute("aria-pressed", "false"));
+          btn.setAttribute("aria-pressed", "true");
+
+          const dict = translations[lang] || translations.es;
+          document.querySelectorAll("[data-i18n]").forEach((el) => {
+            const key = el.getAttribute("data-i18n");
+            if (dict[key]) el.textContent = dict[key];
+          });
+          showToast(`Idioma actualizado: ${btn.textContent}`);
+        });
+      });
+
+      // 3. Adaptabilidad de Tamaño de Texto
+      const fontBtns = document.querySelectorAll(".font-btn[data-scale]");
+      fontBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const scale = btn.getAttribute("data-scale");
+          fontBtns.forEach((b) => b.setAttribute("aria-pressed", "false"));
+          btn.setAttribute("aria-pressed", "true");
+          document.documentElement.style.setProperty("--font-scale", scale);
+        });
+      });
+
+      // 4. Pantalla 1: Buscador Glosario y Chips rápidos
+      document.getElementById("glossarySearchForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = document.getElementById("glossaryInput").value;
+        renderGlossarySearch(val);
+      });
+
+      document.querySelectorAll(".chip-btn[data-query]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const q = chip.getAttribute("data-query");
+          document.getElementById("glossaryInput").value = q;
+          renderGlossarySearch(q);
+        });
+      });
+
+      // 5. Pantalla 1: Delegación de eventos en Productos en su punto
+      document.getElementById("ripenessProductsGrid").addEventListener("click", (e) => {
+        const pill = e.target.closest(".ripeness-pill");
+        if (pill) {
+          const idx = Number(pill.getAttribute("data-prod-idx"));
+          const opt = pill.getAttribute("data-opt");
+          ripenessCatalog[idx].selectedOption = opt;
+          renderRipenessProducts();
+          return;
+        }
+
+        const addBtn = e.target.closest(".add-ripeness-btn");
+        if (addBtn) {
+          const idx = Number(addBtn.getAttribute("data-prod-idx"));
+          const prod = ripenessCatalog[idx];
+          addToCart(`${prod.name} — ${prod.selectedOption}`, prod.stall, prod.price);
+        }
+      });
+
+      // 6. Pantalla 1: Botones repetir compra anterior / frecuente
+      document.querySelectorAll(".repeat-order-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const orderName = btn.getAttribute("data-order");
+          const priceMatch = orderName.match(/S\/\s*([\d.]+)/);
+          const price = priceMatch ? parseFloat(priceMatch[1]) : 25.0;
+          addToCart(`Repetición: ${orderName}`, "Varios puestos", price);
+        });
+      });
+
+      // 7. Pantalla 2: Desplegar comprobantes de pago detallados
+      document.querySelectorAll(".toggle-receipt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.getAttribute("aria-controls");
+          const detailsEl = document.getElementById(targetId);
+          const isOpen = detailsEl.classList.toggle("open");
+          btn.setAttribute("aria-expanded", String(isOpen));
+          btn.textContent = isOpen ? "Ocultar comprobante" : "Ver comprobante";
+        });
+      });
+
+      // 8. Pantalla 2: Selector de producto para comparativa IA
+      const compBtns = document.querySelectorAll(".comp-cat-btn");
+      compBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          compBtns.forEach((b) => b.setAttribute("aria-pressed", "false"));
+          btn.setAttribute("aria-pressed", "true");
+          renderRestaurantComparison(btn.getAttribute("data-product"));
+        });
+      });
+
+      document.getElementById("stallCompareGrid").addEventListener("click", (e) => {
+        const offerBtn = e.target.closest(".select-stall-offer-btn");
+        if (offerBtn) {
+          const name = offerBtn.getAttribute("data-name");
+          const stall = offerBtn.getAttribute("data-stall");
+          const price = parseFloat(offerBtn.getAttribute("data-price"));
+          addToCart(name, stall, price);
+        }
+      });
+
+      // 9. Pantalla 3: Filtro de pedidos del mes del vendedor
+      document.getElementById("vendorStatusFilter").addEventListener("change", (e) => {
+        renderVendorOrders(e.target.value);
+      });
+
+      // 10. Carrito de compras (Abrir, cerrar, quitar y confirmar)
+      const backdrop = document.getElementById("cartDrawerBackdrop");
+      document.getElementById("openCartBtn").addEventListener("click", () => {
+        backdrop.classList.add("open");
+        document.getElementById("closeCartBtn").focus();
+      });
+
+      document.getElementById("closeCartBtn").addEventListener("click", () => {
+        backdrop.classList.remove("open");
+        document.getElementById("openCartBtn").focus();
+      });
+
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) backdrop.classList.remove("open");
+      });
+
+      document.getElementById("cartItemsList").addEventListener("click", (e) => {
+        const remBtn = e.target.closest("[data-remove-idx]");
+        if (remBtn) {
+          const idx = Number(remBtn.getAttribute("data-remove-idx"));
+          cartItems.splice(idx, 1);
+          updateCartUI();
+        }
+      });
+
+      document.getElementById("confirmCartOrderBtn").addEventListener("click", () => {
+        if (cartItems.length === 0) {
+          showToast("Agrega productos antes de confirmar tu pedido.");
+          return;
+        }
+        cartItems = [];
+        updateCartUI();
+        backdrop.classList.remove("open");
+        showToast("✓ Confirmación de compra enviada a los puestos seleccionados.");
+      });
+    });
+  </script>
+</body>
+</html>
